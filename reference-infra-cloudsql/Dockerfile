@@ -1,8 +1,8 @@
-ARG OPENTOFU_VERSION=1.13.9
-ARG TERRAGRUNT_VERSION=1.2.2
+ARG OPENTOFU_VERSION=1.13.11
+ARG TERRAGRUNT_VERSION=1.2.3
 ARG JQ_VERSION=1.8.2
 
-FROM docker.io/debian:trixie AS tooling
+FROM docker.io/debian:trixie@sha256:3cda3ca472ce45507a5109c6a3907093e24d9ae67d55954c9a07a45665dafba2 AS tooling
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
@@ -58,7 +58,7 @@ RUN curl -Lsfo jq "https://github.com/jqlang/jq/releases/download/jq-${JQ_VERSIO
  && jq --version
 
 # Install cloud-sql-proxy
-ARG CLOUD_SQL_PROXY_VERSION=2.28.0
+ARG CLOUD_SQL_PROXY_VERSION=2.28.1
 RUN curl -Lsfo cloud-sql-proxy "https://storage.googleapis.com/cloud-sql-connectors/cloud-sql-proxy/v${CLOUD_SQL_PROXY_VERSION}/cloud-sql-proxy.linux.$(uname -m | sed -e "s/aarch64/arm64/" -e "s/x86_64/amd64/")" \
  && install -o root -g root -m 0755 cloud-sql-proxy /usr/local/bin/cloud-sql-proxy \
  && rm cloud-sql-proxy \

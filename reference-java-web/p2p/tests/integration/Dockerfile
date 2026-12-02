@@ -6,7 +6,7 @@ FROM docker.io/eclipse-temurin:27.0.1.0-jdk-resolute@sha256:653c788ead947fce2b34
 # Gradle starts directly, so the inherited Pebble supervisor is unnecessary.
 RUN apt-get update \
  && apt-get upgrade -y --no-install-recommends \
- && apt-get satisfy -y --no-install-recommends 'libexpat1 (>= 2.7.4-1ubuntu0.3)' \
+ && apt-get satisfy -y --no-install-recommends 'libexpat1 (>= 2.7.4-1ubuntu0.4)' \
  && rm -f /usr/bin/pebble \
  && rm -rf /var/lib/apt/lists/*
 

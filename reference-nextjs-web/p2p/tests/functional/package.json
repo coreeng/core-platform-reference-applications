@@ -17,5 +17,9 @@
   },
   "dependencies": {
     "@cucumber/cucumber": "^13.3.0"
+  },
+  "resolutions": {
+    "node-gyp@npm:latest": "patch:node-gyp@npm%3A13.1.0#~/patches/node-gyp-13.1.0-tar-8.patch",
+    "node-gyp/tar": "8.0.5"
   }
 }

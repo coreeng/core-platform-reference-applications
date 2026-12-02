@@ -33,7 +33,7 @@ RUN apt-get update \
   openssl \
   perl-base \
   tar \
- && apt-get satisfy -y --no-install-recommends 'libexpat1 (>= 2.7.4-1ubuntu0.3)' \
+ && apt-get satisfy -y --no-install-recommends 'libexpat1 (>= 2.7.4-1ubuntu0.4)' \
  && rm -f /usr/bin/pebble \
  && apt-get clean \
  && rm -rf /var/lib/apt/lists/*

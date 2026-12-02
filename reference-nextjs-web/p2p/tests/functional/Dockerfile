@@ -23,6 +23,7 @@ FROM browser AS suite
 
 # Install dependencies
 COPY package.json yarn.lock ./
+COPY patches ./patches
 RUN yarn install --immutable \
     && yarn cache clean --all
 

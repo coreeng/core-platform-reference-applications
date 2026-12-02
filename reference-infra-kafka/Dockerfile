@@ -1,8 +1,8 @@
-ARG OPENTOFU_VERSION=1.13.9
-ARG TERRAGRUNT_VERSION=1.2.2
+ARG OPENTOFU_VERSION=1.13.11
+ARG TERRAGRUNT_VERSION=1.2.3
 ARG JQ_VERSION=1.8.2
 
-FROM docker.io/debian:trixie AS tooling
+FROM docker.io/debian:trixie@sha256:3cda3ca472ce45507a5109c6a3907093e24d9ae67d55954c9a07a45665dafba2 AS tooling
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 

@@ -12,6 +12,7 @@ WORKDIR /app
 
 # Install dependencies
 COPY package.json yarn.lock .yarnrc.yml ./
+COPY p2p/tests/functional/patches ./p2p/tests/functional/patches
 RUN yarn install --immutable --mode=skip-build \
     && yarn cache clean --all
 
@@ -33,7 +34,8 @@ WORKDIR /app
 RUN apk upgrade --no-cache \
  && apk add --no-cache \
       libstdc++=15.2.0-r5 libatomic=15.2.0-r5 \
-      'libcrypto3>=3.5.9-r1' 'libssl3>=3.5.9-r1'
+      'libcrypto3>=3.5.10-r0' 'libssl3>=3.5.10-r0' 'zlib>=1.4-r0' \
+      'busybox>=1.37.0-r32' 'busybox-binsh>=1.37.0-r32' 'ssl_client>=1.37.0-r32'
 
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
